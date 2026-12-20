@@ -1,0 +1,16 @@
+{
+ "base_goals": 300,
+ "variants": 0,
+ "tasks_total": 300,
+ "listings": 3660,
+ "base_by_scope": {
+  "precise": 100,
+  "broad": 100,
+  "nearby": 100
+ },
+ "by_specificity": {
+  "none": 300
+ },
+ "countries": 75,
+ "cities": 1073
+}

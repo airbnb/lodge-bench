@@ -257,11 +257,11 @@ These isolate one capability at a time. None changes the default run.
 ## The synthetic catalog
 
 The catalog is **synthetic by construction**, with no real `listing_id` and no host-written text. Cities
-come from a public gazetteer restricted to real markets (a cohort-size gate). Listing text is
-model-written from structured attributes only. The geographic scope of each task is recomputed from
-coordinates and administrative region, never labeled by a model. Records carry a city and a country, never
-coordinates, and sensitive places (sanctioned or embargoed countries, active armed conflict, contested
-territories, standing travel advisories) are excluded.
+come from a public gazetteer. Listing text is model-written from structured attributes only. The
+geographic scope of each task is recomputed from coordinates and administrative region, never labeled by
+a model. Listing records carry a city and a country, never coordinates. The optional `gazetteer.json`
+lookup includes public coordinates for localities. Sensitive places (sanctioned or embargoed countries,
+active armed conflict, contested territories, standing travel advisories) are excluded.
 
 ## Limitations
 

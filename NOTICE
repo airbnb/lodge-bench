@@ -1,0 +1,8 @@
+LODGE-Bench
+
+This repository includes data derived from GeoNames (https://www.geonames.org/),
+which is licensed under the Creative Commons Attribution 4.0 License
+(https://creativecommons.org/licenses/by/4.0/), accessed through the
+geonamescache Python package. The city and country names in the synthetic
+catalog, and the region names used in the goal text, come from this source.
+Names were selected from the source and combined with synthetic content.

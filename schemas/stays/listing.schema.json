@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lodge-bench.example/schemas/stays/listing.schema.json",
+  "title": "LODGE-Bench stays listing",
+  "description": "Schema for one independently generated synthetic stays listing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "listing_id",
+    "listing_details",
+    "availability",
+    "pricing",
+    "policies",
+    "metadata"
+  ],
+  "properties": {
+    "listing_id": {
+      "type": "string",
+      "pattern": "^synth_[0-9]{6,}$"
+    },
+    "listing_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "description",
+        "location",
+        "property_type",
+        "room_type",
+        "max_guests",
+        "bedrooms",
+        "bathrooms",
+        "amenities",
+        "quality"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "location_id",
+            "city",
+            "country_code"
+          ],
+          "properties": {
+            "location_id": {
+              "type": "string",
+              "pattern": "^location_[0-9]{3,}$"
+            },
+            "city": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          }
+        },
+        "property_type": {
+          "type": "string",
+          "enum": [
+            "apartment",
+            "house",
+            "condominium",
+            "cabin",
+            "cottage",
+            "guest_suite",
+            "hotel",
+            "loft",
+            "villa",
+            "other"
+          ]
+        },
+        "room_type": {
+          "type": "string",
+          "enum": [
+            "entire_place",
+            "private_room",
+            "shared_room",
+            "hotel_room"
+          ]
+        },
+        "max_guests": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "bedrooms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "beds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "bathrooms": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 20,
+          "multipleOf": 0.5
+        },
+        "amenities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rating",
+            "review_count"
+          ],
+          "properties": {
+            "rating": {
+              "type": ["number", "null"],
+              "minimum": 0,
+              "maximum": 5
+            },
+            "review_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Flat availability rule (not a per-date calendar): a single nightly price plus stay-length limits. Every date is bookable; per-episode blocking lives in the env's reservation state, not the static catalog.",
+      "required": [
+        "nightly_price",
+        "min_nights"
+      ],
+      "properties": {
+        "nightly_price": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_nights": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "max_nights": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 365
+        }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Nightly price lives in availability.nightly_price. Fee fields are optional: the data-driven catalog carries currency only (source data has no fee breakdown); fees may be populated by a future source.",
+      "required": [
+        "currency"
+      ],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "cleaning_fee": {
+          "type": "number",
+          "minimum": 0
+        },
+        "service_fee_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "tax_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "policies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cancellation_policy_id",
+        "booking_method",
+        "pets_allowed"
+      ],
+      "properties": {
+        "cancellation_policy_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "booking_method": {
+          "type": "string",
+          "enum": [
+            "instant",
+            "request"
+          ]
+        },
+        "pets_allowed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalog_version",
+        "schema_version",
+        "generator_version",
+        "synthetic"
+      ],
+      "properties": {
+        "catalog_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "generator_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "synthetic": {
+          "const": true
+        }
+      }
+    }
+  }
+}
