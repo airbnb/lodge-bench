@@ -135,29 +135,31 @@ only in what the agent is told. `stays_v1` contains the core `none` condition.
 
 ## Leaderboard
 
-Seven agents on the 300-goal evaluation set (100 goals per geographic scope), with up to 20 turns per episode and three independent runs per goal. Scores are mean ± standard deviation across the three runs; episodes that error are excluded (at most 2 of 900 per cell). GPT-5 Mini is the user simulator and the judge in every condition. All results are from simulated episodes on the synthetic catalog. The best value in each column is bold.
+Eight agents on the 300-goal evaluation set (100 goals per geographic scope), with up to 20 turns per episode and three independent runs per goal. Scores are mean ± standard deviation across the three runs; episodes that error are excluded (at most 2 of 900 per cell). GPT-5 Mini is the user simulator and the judge in every condition. All results are from simulated episodes on the synthetic catalog. The best value in each column is bold.
 
-**Booked Target is strict.** A task counts only if the agent ends the episode holding exactly one live reservation on the target listing, with the goal's check-in date, number of nights and party size. Booked Any is a percentage. Chosen Listing Fit is 0–5 and is 0 when no listing was clearly chosen, so its mean includes those zeros. Geographic Search Adaptation is 0–2. The code reports the two judged scores normalized to 0–1, so multiply them by 5 and by 2 to compare with these tables. The numbers are those of the revised paper.
+**Booked Target is strict.** A task counts only if the agent ends the episode holding exactly one live reservation on the target listing, with the goal's check-in date, number of nights and party size. Booked Any is a percentage. Chosen Listing Fit is 0–5 and is 0 when no listing was clearly chosen, so its mean includes those zeros. Geographic Search Adaptation is 0–2. The code reports the two judged scores normalized to 0–1, so multiply them by 5 and by 2 to compare with these tables. The first seven agents' numbers are those of the revised paper. GPT-5.5 was evaluated afterwards with the same data, settings, simulator and judge.
 
 ### Overall (vagueness L1), ranked by Booked Target
 
 | Rank | Agent | Booked Target (%) | Booked Any (%) | Chosen Listing Fit (0–5) | Geographic Search Adaptation (0–2) |
 |---:|---|---:|---:|---:|---:|
 | 1 | GPT-5 | **72.4 ± 1.0** | 93.8 ± 0.7 | **4.16 ± 0.03** | **1.76 ± 0.04** |
-| 2 | Qwen3.8-27B | 68.2 ± 2.1 | **99.0 ± 0.3** | 3.99 ± 0.08 | 1.57 ± 0.02 |
-| 3 | GPT-5 Mini | 67.4 ± 1.8 | 94.3 ± 1.7 | 4.06 ± 0.01 | 1.67 ± 0.03 |
-| 4 | Qwen3.6-35B-A3B | 66.0 ± 0.3 | 89.9 ± 2.8 | 3.92 ± 0.07 | 1.55 ± 0.02 |
-| 5 | Qwen3.5-35B-A3B | 65.9 ± 1.1 | 90.4 ± 1.3 | 3.94 ± 0.02 | 1.59 ± 0.03 |
-| 6 | Haiku 4.5 | 63.3 ± 2.2 | 97.4 ± 0.2 | 3.88 ± 0.07 | 1.59 ± 0.04 |
-| 7 | GPT-4.1 Mini | 63.2 ± 1.8 | 90.4 ± 2.2 | 3.78 ± 0.08 | 1.58 ± 0.03 |
+| 2 | GPT-5.5 | 72.2 ± 1.7 | 98.8 ± 0.2 | 4.14 ± 0.05 | 1.75 ± 0.03 |
+| 3 | Qwen3.8-27B | 68.2 ± 2.1 | **99.0 ± 0.3** | 3.99 ± 0.08 | 1.57 ± 0.02 |
+| 4 | GPT-5 Mini | 67.4 ± 1.8 | 94.3 ± 1.7 | 4.06 ± 0.01 | 1.67 ± 0.03 |
+| 5 | Qwen3.6-35B-A3B | 66.0 ± 0.3 | 89.9 ± 2.8 | 3.92 ± 0.07 | 1.55 ± 0.02 |
+| 6 | Qwen3.5-35B-A3B | 65.9 ± 1.1 | 90.4 ± 1.3 | 3.94 ± 0.02 | 1.59 ± 0.03 |
+| 7 | Haiku 4.5 | 63.3 ± 2.2 | 97.4 ± 0.2 | 3.88 ± 0.07 | 1.59 ± 0.04 |
+| 8 | GPT-4.1 Mini | 63.2 ± 1.8 | 90.4 ± 2.2 | 3.78 ± 0.08 | 1.58 ± 0.03 |
 
-GPT-5's lead over Qwen3.8-27B at L1 is narrow (4.2 points, comparable to run-to-run variation), and the Qwen3.6 and Qwen3.5 rows are tied. Treat adjacent ranks as ties unless the gap is clearly larger than the standard deviations.
+GPT-5 and GPT-5.5 are tied at the top at L1 (0.2 points apart, well inside run-to-run variation), and their lead over Qwen3.8-27B is narrow (about 4 points). The Qwen3.6 and Qwen3.5 rows are tied. Treat adjacent ranks as ties unless the gap is clearly larger than the standard deviations.
 
 ### Booked Target by geographic scope (vagueness L1)
 
 | Agent | `precise` | `nearby` | `broad` |
 |---|---:|---:|---:|
-| GPT-5 | 86.3 ± 3.5 | **59.3 ± 3.2** | **71.7 ± 1.2** |
+| GPT-5 | 86.3 ± 3.5 | **59.3 ± 3.2** | 71.7 ± 1.2 |
+| GPT-5.5 | 90.3 ± 4.2 | 54.0 ± 2.7 | **72.3 ± 3.5** |
 | Qwen3.8-27B | **92.3 ± 2.9** | 44.3 ± 4.0 | 68.0 ± 1.7 |
 | GPT-5 Mini | 84.0 ± 4.0 | 49.3 ± 1.2 | 68.8 ± 1.8 |
 | Qwen3.6-35B-A3B | 90.3 ± 1.5 | 42.7 ± 2.1 | 65.0 ± 1.0 |
@@ -171,15 +173,16 @@ Every agent scores lower on `nearby` than on `broad`, although a `broad` goal st
 
 | Agent | Booked Target L1 | Booked Target L2 | Fit L1 | Fit L2 | Geo L1 | Geo L2 |
 |---|---:|---:|---:|---:|---:|---:|
-| GPT-5 | **72.4 ± 1.0** | 55.7 ± 3.3 | **4.16 ± 0.03** | 3.95 ± 0.05 | **1.76 ± 0.04** | **1.74 ± 0.03** |
-| Qwen3.8-27B | 68.2 ± 2.1 | **67.1 ± 1.0** | 3.99 ± 0.08 | **3.97 ± 0.02** | 1.57 ± 0.02 | 1.58 ± 0.03 |
+| GPT-5 | **72.4 ± 1.0** | 55.7 ± 3.3 | **4.16 ± 0.03** | 3.95 ± 0.05 | **1.76 ± 0.04** | 1.74 ± 0.03 |
+| GPT-5.5 | 72.2 ± 1.7 | **69.9 ± 2.0** | 4.14 ± 0.05 | **4.17 ± 0.08** | 1.75 ± 0.03 | **1.78 ± 0.01** |
+| Qwen3.8-27B | 68.2 ± 2.1 | 67.1 ± 1.0 | 3.99 ± 0.08 | 3.97 ± 0.02 | 1.57 ± 0.02 | 1.58 ± 0.03 |
 | GPT-5 Mini | 67.4 ± 1.8 | 58.6 ± 0.1 | 4.06 ± 0.01 | 3.92 ± 0.06 | 1.67 ± 0.03 | 1.70 ± 0.02 |
 | Qwen3.6-35B-A3B | 66.0 ± 0.3 | 62.1 ± 1.3 | 3.92 ± 0.07 | 3.84 ± 0.09 | 1.55 ± 0.02 | 1.60 ± 0.04 |
 | Qwen3.5-35B-A3B | 65.9 ± 1.1 | 54.1 ± 1.6 | 3.94 ± 0.02 | 3.87 ± 0.02 | 1.59 ± 0.03 | 1.61 ± 0.01 |
 | Haiku 4.5 | 63.3 ± 2.2 | 57.2 ± 1.0 | 3.88 ± 0.07 | 3.85 ± 0.03 | 1.59 ± 0.04 | 1.62 ± 0.05 |
 | GPT-4.1 Mini | 63.2 ± 1.8 | 54.1 ± 1.8 | 3.78 ± 0.08 | 3.54 ± 0.04 | 1.58 ± 0.03 | 1.51 ± 0.02 |
 
-Fit is Chosen Listing Fit and Geo is Geographic Search Adaptation. The L1 ordering does not survive at L2, where Qwen3.8-27B leads. The L2 order also depends on which model plays the guest, so compare L2 scores only between runs that use the same simulator.
+Fit is Chosen Listing Fit and Geo is Geographic Search Adaptation. The L1 ordering does not survive at L2: GPT-5.5 leads there, followed by Qwen3.8-27B, and GPT-5 falls to sixth. The L2 order also depends on which model plays the guest, so compare L2 scores only between runs that use the same simulator.
 
 ### Adding a result
 
