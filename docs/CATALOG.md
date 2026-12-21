@@ -49,7 +49,7 @@ The canonical machine-readable schema is
 - Type: string.
 - Example shape: `synth_000001` (the prefix `synth_` and a zero-padded sequence number).
 - Scope: unique within one catalog release.
-- Source: assigned for LODGE-Bench. The identifiers are synthetic and do not correspond to any Airbnb listing.
+- Source: assigned for LODGE-Bench. The identifiers are synthetic.
 - Prohibited: internal ID, source ID, hash of a source ID, or crosswalk key.
 
 The same `listing_id` is used by catalog records, search results, task targets, distractors,
